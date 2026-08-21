@@ -15,9 +15,9 @@ Built as part of a "zero to hero" network security learning path — this piece
 covers networking fundamentals before any security tooling, but frames every
 layer with the security lens from day one.
 
-**[Live demo →](#)** *(replace with your GitHub Pages link after publishing — see below)*
 
-![OSI Model Explainer — encapsulation step showing the Presentation layer and its SOC Analyst View](docs/screenshot.png)
+
+![OSI Model Explainer — encapsulation step showing the Presentation layer and its SOC Analyst View](screenshot.png)
 
 ---
 
