@@ -259,6 +259,167 @@
   }
   .soc-row p{margin:0; font-size:13.3px; color:var(--text); opacity:.88; line-height:1.55;}
 
+  /* ===== TCP vs UDP deep dive ===== */
+  .deepdive{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:24px 22px; margin-top:26px;
+  }
+  .deepdive-head{margin-bottom:20px;}
+  .deepdive-head h2{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; margin:0 0 8px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .deepdive-head p{color:var(--muted); font-size:13.8px; line-height:1.6; margin:0; max-width:720px;}
+
+  .tu-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:22px;}
+  @media(min-width:820px){ .tu-grid{grid-template-columns:1fr 1fr;} }
+
+  .tu-card{
+    border-radius:12px; padding:18px; border:1.5px solid var(--card-color);
+    background:color-mix(in srgb, var(--card-color) 7%, var(--panel-2));
+  }
+  .tu-card .tu-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px;
+    color:var(--card-color); display:flex; align-items:center; gap:8px; margin-bottom:4px;
+  }
+  .tu-card .tu-tagline{font-size:12.5px; color:var(--muted); margin-bottom:14px;}
+  .tu-stats{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;}
+  .tu-stat{
+    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+    padding:5px 10px; border-radius:99px; border:1px solid var(--card-color); color:var(--card-color);
+  }
+  .tu-card ul{margin:0; padding-left:18px; font-size:13px; color:var(--text); opacity:.9; line-height:1.7;}
+  .tu-card ul li::marker{color:var(--card-color);}
+
+  .tu-subhead{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); margin:22px 0 12px;
+  }
+
+  /* header field diagram */
+  .header-diagram{display:flex; flex-direction:column; gap:14px; margin-bottom:6px;}
+  .header-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .header-row .hr-label{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--card-color); font-weight:700;
+    width:70px; flex-shrink:0;
+  }
+  .header-bar{display:flex; flex:1; min-width:220px; border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+  .header-field{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text);
+    padding:9px 6px; text-align:center; border-right:1px solid var(--bg);
+    background:color-mix(in srgb, var(--card-color) 16%, var(--panel-2));
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:default;
+  }
+  .header-field:last-child{border-right:none;}
+  .header-bytes{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); flex-shrink:0;}
+  @media(max-width:640px){
+    .header-row{flex-direction:column; align-items:stretch; gap:6px;}
+    .header-row .hr-label{width:auto;}
+    .header-bar{min-width:0; max-width:none !important; overflow-x:auto;}
+    .header-field{flex:0 0 auto !important; min-width:58px; padding:9px 10px;}
+    .header-bytes{align-self:flex-end;}
+  }
+
+  /* handshake diagram */
+  .handshake{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
+  .hs-row{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12px;}
+  .hs-node{
+    padding:5px 11px; border-radius:7px; border:1px solid var(--border); color:var(--muted); flex-shrink:0;
+  }
+  .hs-arrow{flex:1; height:1px; background:var(--card-color); position:relative; min-width:60px;}
+  .hs-arrow::after{
+    content:''; position:absolute; right:0; top:50%; width:0; height:0;
+    border-top:4px solid transparent; border-bottom:4px solid transparent;
+    border-left:6px solid var(--card-color); transform:translateY(-50%);
+  }
+  .hs-arrow.rev::after{ left:0; right:auto; border-left:none; border-right:6px solid var(--card-color); }
+  .hs-label{
+    position:absolute; top:-19px; left:50%; transform:translateX(-50%);
+    color:var(--card-color); font-weight:700; font-size:11px; white-space:nowrap;
+  }
+  .hs-result{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--l4); margin-top:2px;
+  }
+
+  .tu-usecases{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;}
+  .uc-chip{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 10px; border-radius:6px;
+    background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--text);
+  }
+
+  .tu-soc{
+    border-radius:12px; border:1px solid rgba(247,110,156,0.28); background:rgba(247,110,156,0.04);
+    padding:14px 16px; margin-top:14px;
+  }
+  .tu-soc .soc-label{margin-bottom:5px;}
+  .tu-soc p{margin:0 0 10px; font-size:12.8px; color:var(--text); opacity:.9; line-height:1.55;}
+  .tu-soc p:last-child{margin-bottom:0;}
+
+  /* ===== Networking Essentials accordion ===== */
+  .essentials{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:24px 22px; margin-top:26px;
+  }
+  .essentials-head{margin-bottom:20px;}
+  .essentials-head h2{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; margin:0 0 8px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .essentials-head p{color:var(--muted); font-size:13.8px; line-height:1.6; margin:0; max-width:720px;}
+
+  .ess-item{border:1px solid var(--border); border-radius:12px; margin-bottom:10px; overflow:hidden; background:var(--panel-2);}
+  .ess-item:last-child{margin-bottom:0;}
+  .ess-header{
+    width:100%; background:transparent; border:none; color:var(--text); cursor:pointer;
+    padding:15px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; text-align:left;
+  }
+  .ess-header .eh-left{display:flex; align-items:center; gap:10px;}
+  .ess-header .eh-num{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--l1);
+    border:1px solid rgba(102,217,232,0.35); border-radius:99px; width:22px; height:22px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .ess-header .eh-chev{color:var(--muted); font-size:12px; transition:transform .2s ease; flex-shrink:0;}
+  .ess-header.collapsed .eh-chev{transform:rotate(-90deg);}
+  .ess-body{padding:2px 18px 20px 52px;}
+  .ess-body.collapsed{display:none;}
+  .ess-body p{margin:0 0 10px; font-size:13.3px; color:var(--text); opacity:.9; line-height:1.6;}
+  .ess-body p:last-child{margin-bottom:0;}
+  .ess-note{
+    margin-top:10px; padding:10px 13px; border-radius:8px; font-size:12.5px; line-height:1.55;
+    border:1px solid rgba(255,169,77,0.3); background:rgba(255,169,77,0.06); color:var(--text); opacity:.92;
+  }
+
+  .data-table{width:100%; border-collapse:collapse; font-size:12.3px; font-family:'JetBrains Mono',monospace; margin:4px 0 10px;}
+  .data-table th{
+    text-align:left; color:var(--muted); font-weight:600; padding:7px 10px; border-bottom:1px solid var(--border);
+    font-size:10px; text-transform:uppercase; letter-spacing:.05em; font-family:'JetBrains Mono',monospace;
+  }
+  .data-table td{padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.05); color:var(--text); vertical-align:top;}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table td.yes{color:var(--l4); font-weight:700;}
+  .data-table td.no{color:var(--l7); font-weight:700;}
+  .data-table td.maybe{color:var(--l6); font-weight:700;}
+  .table-scroll{overflow-x:auto;}
+  .scroll-hint{display:none; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); margin:-4px 0 10px; text-align:right;}
+  @media(max-width:640px){ .scroll-hint{display:block;} }
+
+  .device-grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:4px;}
+  @media(min-width:700px){ .device-grid{grid-template-columns:1fr 1fr;} }
+  .device-card{border:1px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--bg);}
+  .device-card .dc-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13.5px; margin-bottom:5px;
+    display:flex; gap:7px; align-items:center; color:var(--l1);
+  }
+  .device-card p{margin:0; font-size:12.3px; color:var(--muted); line-height:1.55;}
+
+  .protocol-pairs{display:flex; flex-direction:column; gap:9px; margin:4px 0 10px;}
+  .pp-row{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12.3px; flex-wrap:wrap;}
+  .pp-bad{color:var(--l7); border:1px solid rgba(255,107,107,.4); padding:5px 10px; border-radius:6px; background:rgba(255,107,107,.08); font-weight:700;}
+  .pp-good{color:var(--l4); border:1px solid rgba(105,219,124,.4); padding:5px 10px; border-radius:6px; background:rgba(105,219,124,.08); font-weight:700;}
+  .pp-arrow{color:var(--muted); font-size:13px;}
+
   footer{
     margin-top:36px; padding-top:18px; border-top:1px solid var(--border);
     font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted);
@@ -339,6 +500,258 @@
 
     <div class="stack receiver" id="receiverStack">
       <div class="stack-title"><b>facebook.com Server</b><span></span></div>
+    </div>
+  </div>
+
+  <div class="deepdive">
+    <div class="deepdive-head">
+      <h2>🔬 Transport Layer Deep Dive — TCP vs UDP</h2>
+      <p>Layer 4 doesn't send data one single way — it picks between two very different protocols depending on what the application needs: guaranteed delivery, or raw speed. Here's exactly what each one does differently, and what it means for the people watching the network.</p>
+    </div>
+
+    <div class="tu-grid">
+      <div class="tu-card" style="--card-color:var(--l3)">
+        <div class="tu-title">🔵 TCP <span style="font-weight:500; font-size:12px; color:var(--muted);">Transmission Control Protocol</span></div>
+        <div class="tu-tagline">"I will make sure every byte arrives, in order, or I'll tell you it failed."</div>
+        <div class="tu-stats">
+          <span class="tu-stat">Connection-oriented</span>
+          <span class="tu-stat">Reliable</span>
+          <span class="tu-stat">Ordered</span>
+          <span class="tu-stat">20+ byte header</span>
+        </div>
+        <ul>
+          <li>Sets up a connection first (3-way handshake) before sending any data</li>
+          <li>Numbers every byte, so lost or out-of-order segments get detected and re-sent</li>
+          <li>Confirms delivery with acknowledgements (ACKs)</li>
+          <li>Slower than UDP because of this overhead — but nothing goes missing silently</li>
+        </ul>
+        <div class="tu-usecases">
+          <span class="uc-chip">HTTP/HTTPS</span>
+          <span class="uc-chip">Email (SMTP)</span>
+          <span class="uc-chip">File transfer (FTP)</span>
+          <span class="uc-chip">SSH</span>
+        </div>
+      </div>
+
+      <div class="tu-card" style="--card-color:var(--l6)">
+        <div class="tu-title">🟠 UDP <span style="font-weight:500; font-size:12px; color:var(--muted);">User Datagram Protocol</span></div>
+        <div class="tu-tagline">"I'll send it once, fast. If it doesn't arrive, that's not my problem."</div>
+        <div class="tu-stats">
+          <span class="tu-stat">Connectionless</span>
+          <span class="tu-stat">Best-effort</span>
+          <span class="tu-stat">Unordered</span>
+          <span class="tu-stat">8 byte header</span>
+        </div>
+        <ul>
+          <li>No handshake — just starts firing datagrams at the destination</li>
+          <li>No sequencing, no re-transmission, no delivery guarantee</li>
+          <li>Tiny header means far less overhead per packet</li>
+          <li>Much faster and lighter — ideal when a little data loss is fine but delay isn't</li>
+        </ul>
+        <div class="tu-usecases">
+          <span class="uc-chip">DNS lookups</span>
+          <span class="uc-chip">Video/voice calls</span>
+          <span class="uc-chip">Online gaming</span>
+          <span class="uc-chip">DHCP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tu-subhead">Header structure — why TCP carries more weight</div>
+    <div class="tu-grid">
+      <div>
+        <div class="header-diagram">
+          <div class="header-row" style="--card-color:var(--l3)">
+            <span class="hr-label">TCP</span>
+            <div class="header-bar">
+              <div class="header-field" style="flex:1" title="Source Port">Src</div>
+              <div class="header-field" style="flex:1" title="Destination Port">Dst</div>
+              <div class="header-field" style="flex:1.6" title="Sequence Number">Seq #</div>
+              <div class="header-field" style="flex:1.6" title="Acknowledgement Number">Ack #</div>
+              <div class="header-field" style="flex:1.3" title="Flags & Window Size">Flags</div>
+              <div class="header-field" style="flex:1" title="Checksum">Chk</div>
+              <div class="header-field" style="flex:1" title="Options (variable length)">Opts</div>
+            </div>
+            <span class="header-bytes">≥20 bytes</span>
+          </div>
+          <div class="header-row" style="--card-color:var(--l6)">
+            <span class="hr-label">UDP</span>
+            <div class="header-bar" style="max-width:220px;">
+              <div class="header-field" style="flex:1" title="Source Port">Src</div>
+              <div class="header-field" style="flex:1" title="Destination Port">Dst</div>
+              <div class="header-field" style="flex:1" title="Length">Len</div>
+              <div class="header-field" style="flex:1.3" title="Checksum">Chk</div>
+            </div>
+            <span class="header-bytes">8 bytes</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tu-subhead" style="margin:0 0 10px;">TCP's 3-way handshake vs UDP's "just send it"</div>
+        <div class="handshake">
+          <div class="hs-row" style="--card-color:var(--l3)">
+            <span class="hs-node">Client</span>
+            <div class="hs-arrow"><span class="hs-label">SYN</span></div>
+            <span class="hs-node">Server</span>
+          </div>
+          <div class="hs-row" style="--card-color:var(--l3)">
+            <span class="hs-node">Client</span>
+            <div class="hs-arrow rev"><span class="hs-label">SYN + ACK</span></div>
+            <span class="hs-node">Server</span>
+          </div>
+          <div class="hs-row" style="--card-color:var(--l3)">
+            <span class="hs-node">Client</span>
+            <div class="hs-arrow"><span class="hs-label">ACK</span></div>
+            <span class="hs-node">Server</span>
+          </div>
+          <div class="hs-result">✓ TCP connection established — now data can flow</div>
+
+          <div class="hs-row" style="--card-color:var(--l6); margin-top:10px;">
+            <span class="hs-node">Client</span>
+            <div class="hs-arrow"><span class="hs-label">data (no setup)</span></div>
+            <span class="hs-node">Server</span>
+          </div>
+          <div class="hs-result" style="color:var(--l6);">→ UDP just sends — no handshake, no guarantee it was received</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tu-grid" style="margin-top:20px;">
+      <div class="tu-soc">
+        <span class="soc-label" style="color:var(--l3);">🛡️ SOC angle — TCP</span>
+        <p><b>Attacks:</b> SYN flood (opening handshakes and never completing them, exhausting server connection tables), TCP session hijacking, RST-injection to forcibly kill connections.</p>
+        <p><b>What to watch:</b> Half-open connections (SYN received, no final ACK), unusual volumes of SYN packets from one source, connection-table exhaustion alerts on firewalls/load balancers.</p>
+      </div>
+      <div class="tu-soc">
+        <span class="soc-label" style="color:var(--l6);">🛡️ SOC angle — UDP</span>
+        <p><b>Attacks:</b> UDP flood (raw volume, since there's no handshake to rate-limit), DNS/NTP amplification & reflection attacks (small spoofed request → huge response sent to a victim's spoofed IP).</p>
+        <p><b>What to watch:</b> Sudden spikes in UDP traffic to services like DNS(53)/NTP(123), response sizes far larger than the request (amplification ratio), spoofed source IPs that don't match expected ranges.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="essentials">
+    <div class="essentials-head">
+      <h2>📡 Networking Essentials Every SOC Beginner Should Know</h2>
+      <p>Beyond the OSI model itself, these are the building blocks that show up in almost every alert, log, and investigation on day one of a SOC job. Click a topic to expand it.</p>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-1">
+        <span class="eh-left"><span class="eh-num">1</span>Common Ports & Protocols Cheat Sheet</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-1">
+        <p>Port numbers are one of the first things you'll triage in any firewall or IDS alert. Knowing what "normally" runs where — and whether it's supposed to be encrypted — is the fastest way to spot something suspicious.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <tr><th>Port</th><th>Proto</th><th>Service</th><th>Encrypted</th><th>Why it matters to a SOC</th></tr>
+            <tr><td>21</td><td>TCP</td><td>FTP</td><td class="no">No</td><td>Cleartext credentials — a classic sniffing target</td></tr>
+            <tr><td>22</td><td>TCP</td><td>SSH</td><td class="yes">Yes</td><td>Secure remote access; brute-force is the #1 abuse pattern here</td></tr>
+            <tr><td>23</td><td>TCP</td><td>Telnet</td><td class="no">No</td><td>Legacy remote access; seeing it on a modern network is itself a red flag</td></tr>
+            <tr><td>25</td><td>TCP</td><td>SMTP</td><td class="maybe">Sometimes</td><td>Outbound mail; watch for spam-relay abuse and data exfil via email</td></tr>
+            <tr><td>53</td><td>TCP/UDP</td><td>DNS</td><td class="maybe">Mostly no</td><td>Every device uses it — also a favorite tunneling/exfiltration channel</td></tr>
+            <tr><td>67/68</td><td>UDP</td><td>DHCP</td><td class="no">No</td><td>IP address assignment; a rogue DHCP server is a classic MITM setup</td></tr>
+            <tr><td>80</td><td>TCP</td><td>HTTP</td><td class="no">No</td><td>Cleartext web traffic — credentials and sessions can be sniffed</td></tr>
+            <tr><td>110/143</td><td>TCP</td><td>POP3 / IMAP</td><td class="no">No</td><td>Legacy mail retrieval, cleartext creds unless wrapped in TLS</td></tr>
+            <tr><td>443</td><td>TCP</td><td>HTTPS</td><td class="yes">Yes</td><td>Most of today's traffic — but payload is opaque unless you're doing TLS inspection</td></tr>
+            <tr><td>445</td><td>TCP</td><td>SMB</td><td class="no">No (default)</td><td>Windows file sharing — the entry point for WannaCry/NotPetya-style worms</td></tr>
+            <tr><td>3306</td><td>TCP</td><td>MySQL</td><td class="no">No (default)</td><td>Database access; should almost never be internet-facing</td></tr>
+            <tr><td>3389</td><td>TCP</td><td>RDP</td><td class="maybe">Yes, but weak by default</td><td>Remote desktop — one of the most brute-forced and exploited services on the internet</td></tr>
+          </table>
+          <div class="scroll-hint">⇠ swipe to see more ⇢</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-2">
+        <span class="eh-left"><span class="eh-num">2</span>Private vs Public IP Addressing</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-2">
+        <p>Every device needs an address. Some ranges are reserved for internal/private networks and are never supposed to appear on the public internet directly.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <tr><th>Range</th><th>CIDR</th><th>Typically seen as</th></tr>
+            <tr><td>10.0.0.0 – 10.255.255.255</td><td>10.0.0.0/8</td><td>Large enterprise internal networks</td></tr>
+            <tr><td>172.16.0.0 – 172.31.255.255</td><td>172.16.0.0/12</td><td>Common default for Docker/cloud private networks</td></tr>
+            <tr><td>192.168.0.0 – 192.168.255.255</td><td>192.168.0.0/16</td><td>Most home and small-office networks</td></tr>
+            <tr><td>127.0.0.0 – 127.255.255.255</td><td>127.0.0.0/8</td><td>Loopback (localhost) — traffic that never leaves the device</td></tr>
+          </table>
+          <div class="scroll-hint">⇠ swipe to see more ⇢</div>
+        </div>
+        <div class="ess-note">⚠️ If you ever see a <b>private IP address as the source of traffic arriving from the public internet</b>, that's a red flag — it usually means something is spoofed, misrouted, or misconfigured, and it's worth digging into.</div>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-3">
+        <span class="eh-left"><span class="eh-num">3</span>Key Network Devices & What Each One Sees</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-3">
+        <p>An investigation usually means pulling logs from more than one of these — knowing what each device actually captures tells you where to look.</p>
+        <div class="device-grid">
+          <div class="device-card"><div class="dc-title">🔀 Router</div><p>Forwards traffic between networks based on IP. Source of routing logs and NetFlow/IPFIX data — useful for seeing who talked to whom, even without payload.</p></div>
+          <div class="device-card"><div class="dc-title">🔌 Switch</div><p>Forwards traffic within a local network based on MAC address. A SPAN/mirror port on a switch is usually how you get a live packet capture feed in the first place.</p></div>
+          <div class="device-card"><div class="dc-title">🧱 Firewall</div><p>Allows or blocks traffic by rule (IP, port, protocol). Firewall logs are often the very first place an investigation starts — allow/deny events at the perimeter.</p></div>
+          <div class="device-card"><div class="dc-title">🚨 IDS / IPS</div><p>Inspects traffic against signatures and behavioral rules. An IDS alerts; an IPS can also block automatically. This is where most "attack detected" alerts originate.</p></div>
+          <div class="device-card"><div class="dc-title">🌐 Proxy / Web Gateway</div><p>Sits between users and the internet for outbound web traffic. Gives you user-attributed browsing logs — often the only place that ties a connection back to a specific person.</p></div>
+          <div class="device-card"><div class="dc-title">🗂️ SIEM</div><p>Not a network device, but where all of the above ends up. Aggregates and correlates logs from every source above so you can search and alert across all of them at once.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-4">
+        <span class="eh-left"><span class="eh-num">4</span>Encrypted vs Unencrypted Protocols</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-4">
+        <p>This is one of the highest-value things a beginner can learn to spot: a cleartext protocol means anyone capturing that traffic can read it — including credentials — as plain text.</p>
+        <div class="protocol-pairs">
+          <div class="pp-row"><span class="pp-bad">Telnet (23)</span><span class="pp-arrow">→ replace with →</span><span class="pp-good">SSH (22)</span></div>
+          <div class="pp-row"><span class="pp-bad">FTP (21)</span><span class="pp-arrow">→ replace with →</span><span class="pp-good">SFTP / FTPS</span></div>
+          <div class="pp-row"><span class="pp-bad">HTTP (80)</span><span class="pp-arrow">→ replace with →</span><span class="pp-good">HTTPS (443)</span></div>
+          <div class="pp-row"><span class="pp-bad">SMTP plain (25)</span><span class="pp-arrow">→ replace with →</span><span class="pp-good">SMTPS / STARTTLS</span></div>
+        </div>
+        <p>Seeing a cleartext admin protocol like Telnet or plain FTP in use on a modern internal network is worth flagging on its own — it's rarely intentional and often a sign of an old, forgotten, or misconfigured system.</p>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-5">
+        <span class="eh-left"><span class="eh-num">5</span>ICMP & Ping</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-5">
+        <p>ICMP (Internet Control Message Protocol) isn't TCP or UDP and doesn't use ports — it's used for diagnostics and error reporting, most familiarly through <code style="color:var(--l1);">ping</code> and <code style="color:var(--l1);">traceroute</code>.</p>
+        <p><b>Attacks & abuse:</b> ping floods (overwhelming a host with ICMP echo requests), smurf attacks (spoofed broadcast pings that amplify traffic toward a victim), and ICMP tunneling — hiding data inside ICMP packets to sneak it past filters that only inspect TCP/UDP.</p>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-6">
+        <span class="eh-left"><span class="eh-num">6</span>DNS Basics & Common DNS Attacks</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-6">
+        <p>DNS translates domain names into IP addresses. A few record types you'll see constantly: <b>A</b> (domain → IPv4), <b>AAAA</b> (domain → IPv6), <b>MX</b> (mail server), <b>CNAME</b> (alias), <b>TXT</b> (arbitrary text, often used for verification or, less innocently, exfiltration).</p>
+        <p><b>Attacks:</b> DNS spoofing/cache poisoning (feeding a resolver a fake answer to redirect traffic), DNS tunneling (encoding data inside DNS queries to exfiltrate data or run command-and-control, since DNS is rarely blocked outbound), and typosquatting domains (lookalike domains used in phishing).</p>
+      </div>
+    </div>
+
+    <div class="ess-item">
+      <button class="ess-header" data-target="ess-body-7">
+        <span class="eh-left"><span class="eh-num">7</span>NAT — Why It Matters for Investigations</span>
+        <span class="eh-chev">▾</span>
+      </button>
+      <div class="ess-body" id="ess-body-7">
+        <p>NAT (Network Address Translation) lets many internal devices share one public IP address when talking to the internet. It's why your whole office might show up as a single IP to an outside service.</p>
+        <p><b>SOC relevance:</b> if all you have is the public-facing IP, you can't tell which internal machine actually made a connection — you need the NAT/firewall translation logs to map a public-side connection back to the real internal source before you can act on it.</p>
+      </div>
     </div>
   </div>
 
@@ -597,6 +1010,19 @@ document.addEventListener('keydown', (e)=>{
   if(document.activeElement.id==='msgInput') return;
   if(e.key==='ArrowRight'){stopPlay(); goNext();}
   if(e.key==='ArrowLeft'){stopPlay(); goPrev();}
+});
+
+// Networking Essentials accordion — all collapsed by default except the first
+document.querySelectorAll('.ess-header').forEach((btn, idx)=>{
+  const body = document.getElementById(btn.dataset.target);
+  if(idx !== 0){
+    btn.classList.add('collapsed');
+    body.classList.add('collapsed');
+  }
+  btn.addEventListener('click', ()=>{
+    btn.classList.toggle('collapsed');
+    body.classList.toggle('collapsed');
+  });
 });
 
 render();
