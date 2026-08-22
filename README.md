@@ -15,7 +15,7 @@ Built as part of a "zero to hero" network security learning path — this piece
 covers networking fundamentals before any security tooling, but frames every
 layer with the security lens from day one.
 
-
+**[Live demo →](#)** *(replace with your GitHub Pages link after publishing — see below)*
 
 ![OSI Model Explainer — encapsulation step showing the Presentation layer and its SOC Analyst View](screenshot.png)
 
@@ -30,6 +30,11 @@ Most OSI-model explainers are static diagrams. This one is meant to actually be
 - Step forward/backward, or auto-play the whole journey.
 - At every layer, flip to the SOC view to connect "what this layer does" with
   "what a security analyst is actually looking at when this layer misbehaves."
+- A dedicated **TCP vs UDP infographic** breaks down the Transport layer in
+  depth — header structure, the 3-way handshake, and the SOC angle for both.
+- A **Networking Essentials accordion** covering the foundational things a
+  SOC beginner is expected to know beyond OSI itself — ports, IP ranges,
+  devices, encryption, ICMP, DNS attacks, and NAT.
 
 That second part is the point — most people learn OSI and networking security
 as two separate subjects. This tool ties them together at the exact moment
@@ -62,6 +67,43 @@ The message goes through **15 steps**:
 Full text for every "visible in logs," "common attacks," and "SOC tools" entry
 lives in the `LAYERS` array inside `index.html` — search for `soc:` to find
 and edit them.
+
+### TCP vs UDP deep dive
+
+Below the walkthrough, a standalone infographic breaks down Layer 4's two
+protocols side by side:
+
+| | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented (3-way handshake) | Connectionless |
+| Delivery | Reliable — lost segments are re-sent | Best-effort — no re-transmission |
+| Order | Guaranteed | Not guaranteed |
+| Header size | ≥20 bytes | 8 bytes |
+| Typical use | HTTP/HTTPS, email, file transfer, SSH | DNS, video/voice, gaming, DHCP |
+| SOC watches for | SYN floods, half-open connections, session hijacking | UDP floods, DNS/NTP amplification & reflection attacks |
+
+It also includes a proportional header-field diagram (why TCP's header is
+more than double UDP's) and a visual 3-way handshake next to UDP's
+"no handshake, just send it" behavior. Content lives in the same
+`index.html` file — search for `WIRE_SOC` and `tu-card` to find it.
+
+### Networking Essentials for SOC Beginners
+
+A collapsible accordion below the TCP/UDP section covers the foundational
+networking knowledge that comes up in nearly every SOC alert or investigation:
+
+| # | Topic | Covers |
+|---|---|---|
+| 1 | Common Ports & Protocols Cheat Sheet | 12 well-known ports, whether each is encrypted, and why it matters to a SOC |
+| 2 | Private vs Public IP Addressing | RFC1918 ranges, loopback, and why a private source IP on the public internet is a red flag |
+| 3 | Key Network Devices & What Each Sees | Router, switch, firewall, IDS/IPS, proxy, and where SIEM fits in |
+| 4 | Encrypted vs Unencrypted Protocols | Telnet→SSH, FTP→SFTP, HTTP→HTTPS, SMTP→SMTPS pairs and why cleartext is a red flag |
+| 5 | ICMP & Ping | Diagnostics use, ping floods, smurf attacks, ICMP tunneling |
+| 6 | DNS Basics & Common DNS Attacks | Record types, spoofing/cache poisoning, DNS tunneling, typosquatting |
+| 7 | NAT — Why It Matters for Investigations | Why you need translation logs to attribute a connection to an internal host |
+
+Content lives in `index.html` inside the `.essentials` section — each topic
+is a `.ess-item` block, easy to edit or extend with a new topic.
 
 ## Running it locally
 
